@@ -76,11 +76,11 @@ h1 .gr{color:var(--green)}
 /* scene */
 .scene{position:relative;width:100%;max-width:600px;margin-inline:auto}
 .scene>svg{display:block;width:100%;height:auto}
-.bub{position:absolute;z-index:4;border:var(--bd);border-radius:18px;background:var(--white);padding:9px 13px;box-shadow:4px 4px 0 rgba(15,46,48,.13);font-size:14px;font-weight:700;line-height:1.5;will-change:transform,opacity}
+.bub{position:absolute;z-index:6;border:var(--bd);border-radius:18px;background:var(--white);padding:11px 15px;box-shadow:4px 4px 0 rgba(15,46,48,.13);font-size:15.5px;font-weight:700;line-height:1.5;will-change:transform,opacity}
 .bub-ar{left:0;top:3%;max-width:57%;transition:transform .95s cubic-bezier(.45,.05,.2,1),opacity .3s}
 .bub-ar::after{content:"";position:absolute;bottom:-8px;right:26px;width:13px;height:13px;background:var(--white);border-right:var(--bd);border-bottom:var(--bd);transform:rotate(45deg)}
 .bub-ar .lbl{display:block;font-size:10.5px;font-weight:800;color:var(--green);margin-bottom:2px}
-.screen-txt{position:absolute;left:59.2%;top:34.5%;width:20.6%;height:32%;z-index:3;direction:ltr;text-align:left;font-family:var(--sans);font-size:clamp(7px,1.55vw,13px);line-height:1.4;color:var(--ink);font-weight:600;overflow:hidden;padding:2px 3px;border-radius:4px}
+.screen-txt{position:absolute;left:66%;top:31%;width:15.4%;height:21%;z-index:3;direction:ltr;text-align:left;font-family:var(--sans);font-size:clamp(8.5px,1.75vw,14.5px);line-height:1.35;color:var(--ink);font-weight:600;overflow:hidden;padding:2px 3px;border-radius:4px}
 .screen-txt .cursor{display:inline-block;width:1px;height:1em;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .sent{position:absolute;left:8%;bottom:6%;z-index:4;display:flex;align-items:center;gap:6px;background:var(--green);color:#f7f6ef;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;box-shadow:3px 3px 0 rgba(15,46,48,.2);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .35s}
@@ -159,6 +159,7 @@ h1 .gr{color:var(--green)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:24px;font-weight:400;color:var(--green);line-height:1;transition:transform .22s}
 .faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open] p{opacity:1}
 .faq details p{margin-top:12px;color:var(--muted);font-size:15.5px;line-height:1.8}
 /* notify */
 .notify{background:var(--sun);border:var(--bd);border-radius:34px;box-shadow:8px 8px 0 rgba(15,46,48,.16);padding:44px 40px;display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center;position:relative;overflow:hidden}
@@ -207,6 +208,20 @@ h1 .gr{color:var(--green)}
 #phone,#student{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .scene.pop #phone{transform:translateY(-7px)}
 .scene.pop #student{transform:translateY(-4px)}
+#flyPath{animation:dashmove 1.6s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-34}}
+.scene.pop #phoneEyes{transform:scaleY(.3)}
+#phoneMouth{transform-box:fill-box;transform-origin:center top;transition:transform .3s}
+.scene.pop #phoneMouth{transform:scaleY(1.6)}
+.demo-picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;max-width:420px;margin-inline:auto}
+.pick{font-family:var(--sans);font-size:13.5px;font-weight:700;padding:8px 13px;border-radius:999px;border:var(--bd);background:var(--white);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 rgba(15,46,48,.12);transition:transform .18s,background .2s,color .2s}
+.pick:hover{transform:translateY(-2px)}
+.pick.on{background:var(--green);color:#f7f6ef;border-color:var(--ink)}
+.mini .m{position:relative;transition:transform .4s,box-shadow .4s,background .4s}
+.mini .m .b{opacity:.22;transition:opacity .5s}
+.mini .m.on{background:var(--white);box-shadow:5px 5px 0 rgba(15,46,48,.13);transform:translateX(-4px)}
+.mini .m.on .b{opacity:1}
+.faq details p{max-height:0;opacity:0;overflow:hidden;transition:max-height .38s ease,opacity .3s ease}
 .bub-ar{transition:transform 1s cubic-bezier(.45,.05,.2,1),opacity .35s}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -302,7 +317,7 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
           <path d="M574 210 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z"/>
           <path d="M62 330 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z"/>
         </g>
-        <path d="M206 150 C 276 66, 372 74, 432 196" fill="none" stroke="#0f2e30" stroke-width="2.6" stroke-dasharray="7 10" stroke-linecap="round" opacity=".35"/>
+        <path id="flyPath" d="M206 150 C 276 66, 372 74, 432 196" fill="none" stroke="#0f2e30" stroke-width="2.6" stroke-dasharray="7 10" stroke-linecap="round" opacity=".35"/>
 
         <!-- المايك -->
         <g id="mic">
@@ -331,14 +346,15 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
             <circle class="pupil" cx="129" cy="294" r="3.2" fill="#fff"/><circle class="pupil" cx="165" cy="294" r="3.2" fill="#fff"/>
           </g>
           <g id="micMouth">
-            <path d="M130 322 q20 20 40 0 q-20 8 -40 0 z" fill="#8d2a1c" stroke="#0f2e30" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M126 315 q24 29 48 0 q-24 12 -48 0 z" fill="#8d2a1c" stroke="#0f2e30" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="150" cy="330" rx="8.5" ry="4.5" fill="#ff9c85" stroke="#0f2e30" stroke-width="1.8"/>
           </g>
           <g fill="#ff9c85" opacity=".55">
             <ellipse cx="113" cy="314" rx="9" ry="5.5"/><ellipse cx="187" cy="314" rx="9" ry="5.5"/>
           </g>
-          <path d="M104 342 q46 20 92 0 l-3 14 q-43 18 -86 0 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M196 348 q30 6 26 30 q-3 18 -16 24 q9 -18 0 -28 q-6 -11 -20 -13 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="196" cy="348" r="8" fill="#b9492f" stroke="#0f2e30" stroke-width="3"/>
+          <path d="M104 356 q46 20 92 0 l-3 14 q-43 18 -86 0 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M196 362 q30 6 26 30 q-3 18 -16 24 q9 -18 0 -28 q-6 -11 -20 -13 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="196" cy="362" r="8" fill="#b9492f" stroke="#0f2e30" stroke-width="3"/>
           <g id="micArm">
             <path d="M104 306 q-26 -4 -34 -26" stroke="#0f2e30" stroke-width="6.5" fill="none" stroke-linecap="round"/>
             <circle cx="66" cy="274" r="11" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
@@ -358,6 +374,13 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
           </g>
           <rect x="400" y="150" width="140" height="278" rx="34" fill="#fff" stroke="#0f2e30" stroke-width="4"/>
           <rect x="416" y="168" width="108" height="182" rx="14" fill="#f7f6ef" stroke="#0f2e30" stroke-width="3"/>
+          <g id="miniKb">
+            <rect x="420" y="291" width="100" height="55" rx="10" fill="#eef4e8" stroke="#0f2e30" stroke-width="2.4"/>
+            <g fill="#c9d6c6"><rect x="424.5" y="297" width="8" height="7" rx="2.2"/><rect x="435.0" y="297" width="8" height="7" rx="2.2"/><rect x="445.5" y="297" width="8" height="7" rx="2.2"/><rect x="456.0" y="297" width="8" height="7" rx="2.2"/><rect x="466.5" y="297" width="8" height="7" rx="2.2"/><rect x="477.0" y="297" width="8" height="7" rx="2.2"/><rect x="487.5" y="297" width="8" height="7" rx="2.2"/><rect x="498.0" y="297" width="8" height="7" rx="2.2"/><rect x="508.5" y="297" width="8" height="7" rx="2.2"/><rect x="424.5" y="308" width="8" height="7" rx="2.2"/><rect x="435.0" y="308" width="8" height="7" rx="2.2"/><rect x="445.5" y="308" width="8" height="7" rx="2.2"/><rect x="456.0" y="308" width="8" height="7" rx="2.2"/><rect x="466.5" y="308" width="8" height="7" rx="2.2"/><rect x="477.0" y="308" width="8" height="7" rx="2.2"/><rect x="487.5" y="308" width="8" height="7" rx="2.2"/><rect x="498.0" y="308" width="8" height="7" rx="2.2"/><rect x="508.5" y="308" width="8" height="7" rx="2.2"/><rect x="424.5" y="319" width="8" height="7" rx="2.2"/><rect x="435.0" y="319" width="8" height="7" rx="2.2"/><rect x="445.5" y="319" width="8" height="7" rx="2.2"/><rect x="456.0" y="319" width="8" height="7" rx="2.2"/><rect x="466.5" y="319" width="8" height="7" rx="2.2"/><rect x="477.0" y="319" width="8" height="7" rx="2.2"/><rect x="487.5" y="319" width="8" height="7" rx="2.2"/><rect x="498.0" y="319" width="8" height="7" rx="2.2"/><rect x="508.5" y="319" width="8" height="7" rx="2.2"/></g>
+            <circle cx="470" cy="334" r="8.6" fill="#1b7453" stroke="#0f2e30" stroke-width="2"/>
+            <rect x="467.2" y="329.4" width="5.6" height="6.6" rx="2.8" fill="#f7f6ef"/>
+            <path d="M465.5 338.5 a4.5 4.5 0 0 0 9 0" fill="none" stroke="#f7f6ef" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
           <g stroke="#0f2e30" stroke-width="3" stroke-linecap="round" fill="none">
             <path d="M438 388 q9 -7 18 -1"/><path d="M484 387 q9 -6 18 1"/>
           </g>
@@ -380,6 +403,7 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
         </g>
 
         <!-- الطالب بيكتب -->
+        <g transform="translate(-66,-111.1) scale(1.22)">
         <g id="student">
           <ellipse cx="300" cy="512" rx="46" ry="8" fill="#0f2e30" opacity=".12"/>
           <path d="M268 470 q32 -14 64 0 l6 34 h-76 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3.4" stroke-linejoin="round"/>
@@ -398,13 +422,14 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
             <circle cx="252" cy="490" r="9"/><circle cx="348" cy="490" r="9"/>
           </g>
         </g>
+        </g>
       </svg>
 
       <div class="bub bub-ar" id="bub">
         <span class="lbl">بتتكلم</span>
         <span id="bubTxt">ابعتلي لينك السايد بار</span>
       </div>
-      <div class="screen-txt" id="screenTxt" style="left:65%;top:30%;width:16.9%;height:32.5%"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="screen-txt" id="screenTxt" style="left:66%;top:31%;width:15.4%;height:21%"><span id="typed"></span><span class="cursor"></span></div>
       <div class="sent" id="sent" style="left:56%;bottom:12%">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
         اتبعت
@@ -479,7 +504,8 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
           </div>
         </div>
       </div>
-      <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px">ده عرض توضيحي للفكرة، مش التطبيق نفسه</p>
+      <div class="demo-picks" id="picks" role="group" aria-label="اختار جملة تجربها"></div>
+      <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px">ده عرض توضيحي للفكرة، مش التطبيق نفسه. دوس على أي جملة تشوفها بتتحول.</p>
     </div>
   </div>
 </section>
@@ -682,8 +708,8 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
           scene.classList.remove('talk');
           look(3, 1);
           bub.style.transition = 'transform 1s cubic-bezier(.45,.05,.2,1), opacity .4s';
-          bub.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.42)';
-          bub.style.opacity = '.15';
+          bub.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.4)';
+          bub.style.opacity = '.92';
         }, 1500);
         later(function(){ bub.style.opacity = '0'; }, 2400);
         later(function(){
@@ -726,12 +752,21 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
     { ar: 'محتاج أظبط الـcheckout قبل الديمو', en: 'I need to fix the checkout before the demo.' }
   ];
   var pAr = document.getElementById('pAr'), pEn = document.getElementById('pEn'), pCount = document.getElementById('pCount');
-  var idx = 0, demoTimer = null, demoHold = null;
+  var picksBox = document.getElementById('picks');
+  var idx = 0, demoTimer = null, demoHold = null, autoPlay = true;
+  function markPick(){
+    if(!picksBox) return;
+    Array.prototype.forEach.call(picksBox.children, function(c, i){
+      c.classList.toggle('on', i === idx);
+      c.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+    });
+  }
   function demoStep(){
     var p = pairs[idx];
     pAr.textContent = p.ar;
     pEn.textContent = '';
     pCount.textContent = (idx + 1).toLocaleString('ar-EG') + ' / ' + pairs.length.toLocaleString('ar-EG');
+    markPick();
     var k = 0;
     clearInterval(demoTimer);
     demoTimer = setInterval(function(){
@@ -739,11 +774,60 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
       if(k >= p.en.length){
         clearInterval(demoTimer);
         clearTimeout(demoHold);
-        demoHold = setTimeout(function(){ idx = (idx + 1) % pairs.length; demoStep(); }, 2800);
+        if(autoPlay){
+          demoHold = setTimeout(function(){ idx = (idx + 1) % pairs.length; demoStep(); }, 3200);
+        }
       }
-    }, 32);
+    }, 30);
+  }
+  if(picksBox){
+    pairs.forEach(function(p, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pick';
+      b.textContent = p.ar;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){
+        autoPlay = false;
+        clearTimeout(demoHold);
+        idx = i;
+        demoStep();
+      });
+      picksBox.appendChild(b);
+    });
   }
   if(pAr) demoStep();
+
+  /* before/after: the rows take turns */
+  var rows = document.querySelectorAll('.mini .m');
+  if(rows.length){
+    var ri = 0;
+    function rowStep(){
+      Array.prototype.forEach.call(rows, function(r, i){ r.classList.toggle('on', i === ri); });
+      ri = (ri + 1) % rows.length;
+    }
+    rowStep();
+    if(!reduce) setInterval(rowStep, 2600);
+  }
+
+  /* faq: open and close with motion */
+  document.querySelectorAll('.faq details').forEach(function(d){
+    var body = d.querySelector('p');
+    if(!body) return;
+    if(d.open){ body.style.maxHeight = body.scrollHeight + 'px'; }
+    d.addEventListener('toggle', function(){
+      if(d.open){
+        body.style.maxHeight = '0px';
+        requestAnimationFrame(function(){ body.style.maxHeight = body.scrollHeight + 'px'; });
+      } else {
+        body.style.maxHeight = body.scrollHeight + 'px';
+        requestAnimationFrame(function(){ body.style.maxHeight = '0px'; });
+      }
+    });
+    body.addEventListener('transitionend', function(){
+      if(d.open) body.style.maxHeight = 'none';
+    });
+  });
 
   /* vocabulary */
   var vBtn = document.getElementById('vBtn'), vChip = document.getElementById('vChip'), vLearned = document.getElementById('vLearned');
