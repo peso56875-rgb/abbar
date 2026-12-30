@@ -77,7 +77,7 @@ h1 .gr{color:var(--green)}
 .scene{position:relative;width:100%;max-width:680px;margin-inline:auto}
 .scene>svg{display:block;width:100%;height:auto}
 .bub{position:absolute;z-index:6;border:var(--bd);border-radius:18px;background:var(--white);padding:11px 15px;box-shadow:4px 4px 0 rgba(15,46,48,.13);font-size:15.5px;font-weight:700;line-height:1.5;will-change:transform,opacity}
-.bub-ar{left:-2%;top:26%;max-width:54%;transition:transform .95s cubic-bezier(.45,.05,.2,1),opacity .3s}
+.bub-ar{left:-2%;top:4%;max-width:52%;transition:transform .95s cubic-bezier(.45,.05,.2,1),opacity .3s}
 .bub-ar::after{content:"";position:absolute;bottom:-8px;right:26px;width:13px;height:13px;background:var(--white);border-right:var(--bd);border-bottom:var(--bd);transform:rotate(45deg)}
 .bub-ar .lbl{display:block;font-size:10.5px;font-weight:800;color:var(--green);margin-bottom:2px}
 .screen-txt{position:absolute;left:59.2%;top:27.6%;width:27.4%;height:24%;transform:rotate(-6deg);z-index:3;direction:ltr;text-align:left;font-family:var(--sans);font-size:clamp(9px,1.5vw,13.5px);line-height:1.4;color:var(--ink);font-weight:600;overflow:hidden;padding:2px 3px;border-radius:4px}
@@ -264,8 +264,8 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
 .hero-cta .btn{flex:1 1 auto}
 .hero-wave{margin-top:-14px}
 .scene{max-width:100%;margin-top:6px;overflow:hidden}
-.scene>svg{width:112%;margin-left:-6%}
-.bub-ar{top:22%;max-width:62%;font-size:13px;padding:9px 12px}
+.scene>svg{width:100%}
+.bub-ar{top:2%;max-width:64%;font-size:13px;padding:9px 12px}
 .sent{left:40%;top:6%}
 .screen-txt{font-size:9.5px}
 .phone{width:min(300px,100%)}
@@ -325,7 +325,6 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
         </defs>
 
         <rect x="356" y="14" width="190" height="150" fill="url(#dots)" opacity=".5" transform="rotate(-8 451 89)"/>
-        <rect x="0" y="432" width="132" height="118" fill="url(#dots)" opacity=".36"/>
 
         <g fill="#ffffff" stroke="#0f2e30" stroke-width="2.6" stroke-linejoin="round">
           <path d="M470 40 q0 -16 16 -16 q4 -14 20 -14 q16 0 20 14 q18 0 18 16 z" opacity=".9"/>
@@ -339,10 +338,12 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
           <path d="M186 214 h20"/><path d="M178 228 h30"/>
         </g>
 
-        <path d="M-12 548 q90 -40 182 -8 t170 8 t170 -12 t102 6 V620 H-12 Z" fill="#dcefe0"/>
-        <path d="M-12 548 q90 -40 182 -8 t170 8 t170 -12 t102 6" fill="none" stroke="#0f2e30" stroke-width="2.8" stroke-linecap="round"/>
+        <g stroke="#1b7453" stroke-width="2.6" stroke-linecap="round" opacity=".55" fill="none">
+          <path d="M64 556 q2 -16 -6 -26"/><path d="M72 556 q4 -12 12 -18"/><path d="M56 556 q-6 -10 -14 -13"/>
+          <path d="M330 574 q2 -14 -6 -22"/><path d="M338 574 q4 -11 11 -16"/>
+        </g>
 
-        <path id="flyPath" d="M150 300 C 236 188, 348 172, 424 258" fill="none" stroke="#0f2e30" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round" opacity=".28"/>
+        <path id="flyPath" d="M140 190 C 226 120, 340 158, 430 262" fill="none" stroke="#0f2e30" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round" opacity=".28"/>
 
         <g transform="rotate(-6 300 320)">
 
@@ -429,7 +430,7 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
         </g>
 
         <!-- التلميذ -->
-        <g id="student">
+        <g id="student" transform="translate(-36.1,-65.8) scale(1.14)">
           <ellipse cx="262" cy="566" rx="56" ry="8" fill="#0f2e30" opacity=".13"/>
           <path d="M246 516 L242 550 M282 516 L286 550" stroke="#0f2e30" stroke-width="7" stroke-linecap="round"/>
           <g fill="#fff" stroke="#0f2e30" stroke-width="2.8"><rect x="216" y="546" width="34" height="17" rx="8.5"/><rect x="274" y="546" width="34" height="17" rx="8.5"/></g>
@@ -457,6 +458,9 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
           <circle cx="300" cy="474" r="8" fill="#fff" stroke="#0f2e30" stroke-width="2.6"/>
         </g>
 
+        <g fill="#ffffff" stroke="#0f2e30" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M470 452 q0 -13 13 -13 q3 -12 17 -12 q14 0 17 12 q15 0 15 13 z"/>
+        </g>
         </g>
       </svg>
 
@@ -464,8 +468,8 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
         <span class="lbl">بتتكلم</span>
         <span id="bubTxt">ابعتلي لينك السايد بار</span>
       </div>
-      <div class="screen-txt" id="screenTxt" style="left:66%;top:31%;width:15.4%;height:21%"><span id="typed"></span><span class="cursor"></span></div>
-      <div class="sent" id="sent" style="left:61%;bottom:11%">
+      <div class="screen-txt" id="screenTxt" style="left:58.4%;top:26.4%;width:29.4%;height:32%"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="sent" id="sent" style="left:50%;top:6.5%">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
         اتبعت
       </div>
