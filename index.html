@@ -185,6 +185,29 @@ h1 .gr{color:var(--green)}
 /* reveal */
 .rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
+/* scene animation */
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+#micEyes,#phoneEyes{transform-box:fill-box;transform-origin:center;animation:blink 6.4s infinite}
+#phoneEyes{animation-delay:2.6s}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.pupil{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+#micMouth{transform-box:fill-box;transform-origin:center top}
+.scene.talk #micMouth{animation:talk .32s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+#waveBars{opacity:0;transition:opacity .25s}
+.scene.talk #waveBars{opacity:1}
+#waveBars rect{transform-box:fill-box;transform-origin:center bottom;animation:bar .48s ease-in-out infinite alternate}
+#waveBars rect:nth-child(2){animation-delay:.09s}
+#waveBars rect:nth-child(3){animation-delay:.18s}
+#waveBars rect:nth-child(4){animation-delay:.06s}
+#waveBars rect:nth-child(5){animation-delay:.14s}
+@keyframes bar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+#micArm{transform-box:fill-box;transform-origin:100% 100%;transition:transform .45s}
+.scene.talk #micArm{transform:rotate(-9deg)}
+#phone,#student{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.scene.pop #phone{transform:translateY(-7px)}
+.scene.pop #student{transform:translateY(-4px)}
+.bub-ar{transition:transform 1s cubic-bezier(.45,.05,.2,1),opacity .35s}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 .rv{opacity:1;transform:none}
@@ -260,93 +283,129 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
     </div>
 
     <div class="scene" id="scene" aria-label="المايك بيسمع العربي والموبايل بيكتب الإنجليزي">
-      <svg viewBox="0 0 620 520" role="img" aria-hidden="true">
-        <!-- ground -->
-        <path d="M0 486 q60 -38 120 0 t120 0 t120 0 t120 0 t120 0 V520 H0 Z" fill="#dcefe0"/>
-        <path d="M0 486 q60 -38 120 0 t120 0 t120 0 t120 0 t120 0" fill="none" stroke="#0f2e30" stroke-width="3" stroke-linecap="round"/>
-        <!-- clouds -->
+      <svg viewBox="0 0 640 560" role="img" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.5" fill="#0f2e30" opacity=".16"/>
+          </pattern>
+        </defs>
+        <rect x="330" y="40" width="180" height="120" fill="url(#dots)" opacity=".55"/>
+        <path d="M0 512 q80 -34 160 -6 t160 6 t160 -8 t160 4 V560 H0 Z" fill="#dcefe0"/>
+        <path d="M0 512 q80 -34 160 -6 t160 6 t160 -8 t160 4" fill="none" stroke="#0f2e30" stroke-width="3" stroke-linecap="round"/>
         <g fill="#fff" stroke="#0f2e30" stroke-width="3" stroke-linejoin="round">
-          <path d="M470 74 q0 -15 15 -15 q4 -13 19 -13 q15 0 19 13 q17 0 17 15 z"/>
-          <path d="M34 168 q0 -11 11 -11 q3 -10 14 -10 q11 0 14 10 q12 0 12 11 z"/>
+          <path d="M486 86 q0 -15 15 -15 q4 -13 19 -13 q15 0 19 13 q17 0 17 15 z"/>
+          <path d="M28 176 q0 -11 11 -11 q3 -10 14 -10 q11 0 14 10 q12 0 12 11 z"/>
+          <path d="M556 300 q0 -9 9 -9 q3 -8 12 -8 q9 0 12 8 q10 0 10 9 z"/>
         </g>
-        <!-- sparkles -->
         <g fill="#ffd97a" stroke="#0f2e30" stroke-width="2.5" stroke-linejoin="round">
-          <path d="M262 62 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 z"/>
-          <path d="M556 236 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z"/>
-          <path d="M92 330 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z"/>
+          <path d="M300 62 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 z"/>
+          <path d="M574 210 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z"/>
+          <path d="M62 330 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z"/>
         </g>
-        <!-- dashed flight path -->
-        <path d="M186 132 C 258 56, 356 64, 424 176" fill="none" stroke="#0f2e30" stroke-width="2.5" stroke-dasharray="7 10" stroke-linecap="round" opacity=".38"/>
-        <!-- mic character -->
-        <g>
-          <ellipse cx="152" cy="462" rx="58" ry="9" fill="#0f2e30" opacity=".10"/>
-          <path d="M138 392 L134 430 M168 392 L172 430" stroke="#0f2e30" stroke-width="7" stroke-linecap="round"/>
+        <path d="M206 150 C 276 66, 372 74, 432 196" fill="none" stroke="#0f2e30" stroke-width="2.6" stroke-dasharray="7 10" stroke-linecap="round" opacity=".35"/>
+
+        <!-- المايك -->
+        <g id="mic">
+          <ellipse cx="150" cy="512" rx="60" ry="9" fill="#0f2e30" opacity=".13"/>
+          <path d="M136 402 L132 442 M164 402 L168 442" stroke="#0f2e30" stroke-width="7" stroke-linecap="round"/>
           <g fill="#fff" stroke="#0f2e30" stroke-width="3">
-            <rect x="112" y="424" width="40" height="19" rx="9"/>
-            <rect x="152" y="424" width="40" height="19" rx="9"/>
+            <rect x="110" y="438" width="46" height="22" rx="11"/>
+            <rect x="154" y="438" width="46" height="22" rx="11"/>
           </g>
-          <path d="M112 436 h40 M152 436 h40" stroke="#0f2e30" stroke-width="2" opacity=".45"/>
-          <rect x="104" y="176" width="96" height="216" rx="48" fill="#b9f36d" stroke="#0f2e30" stroke-width="4"/>
-          <g stroke="#0f2e30" stroke-width="2.6" opacity=".42" stroke-linecap="round">
-            <path d="M122 202 h60"/><path d="M120 216 h64"/><path d="M120 230 h64"/><path d="M124 244 h56"/>
+          <path d="M110 451 h46 M154 451 h46" stroke="#0f2e30" stroke-width="2" opacity=".45"/>
+          <path d="M120 447 l7 -5 M130 447 l7 -5 M164 447 l7 -5 M174 447 l7 -5" stroke="#0f2e30" stroke-width="1.8" opacity=".5"/>
+          <rect x="102" y="152" width="96" height="252" rx="48" fill="#b9f36d" stroke="#0f2e30" stroke-width="4"/>
+          <g stroke="#0f2e30" stroke-width="2.6" opacity=".34" stroke-linecap="round">
+            <path d="M122 176 h56"/><path d="M120 190 h60"/><path d="M120 204 h60"/><path d="M122 218 h56"/><path d="M126 232 h48"/>
+          </g>
+          <g id="waveBars" fill="#1b7453">
+            <rect x="122" y="118" width="6" height="16" rx="3"/><rect x="134" y="108" width="6" height="26" rx="3"/>
+            <rect x="146" y="98" width="6" height="36" rx="3"/><rect x="158" y="110" width="6" height="24" rx="3"/>
+            <rect x="170" y="120" width="6" height="14" rx="3"/>
           </g>
           <g stroke="#0f2e30" stroke-width="3" stroke-linecap="round" fill="none">
-            <path d="M122 284 q9 -7 18 -1"/><path d="M160 283 q9 -6 18 1"/>
+            <path d="M122 278 q10 -8 20 -2"/><path d="M158 276 q10 -6 20 2"/>
           </g>
-          <g fill="#0f2e30">
-            <ellipse cx="131" cy="301" rx="7.5" ry="8.5"/><ellipse cx="169" cy="301" rx="7.5" ry="8.5"/>
+          <g id="micEyes">
+            <ellipse cx="132" cy="298" rx="9" ry="10" fill="#0f2e30"/><ellipse cx="168" cy="298" rx="9" ry="10" fill="#0f2e30"/>
+            <circle class="pupil" cx="129" cy="294" r="3.2" fill="#fff"/><circle class="pupil" cx="165" cy="294" r="3.2" fill="#fff"/>
           </g>
-          <g fill="#fff">
-            <circle cx="128.5" cy="297.5" r="2.6"/><circle cx="166.5" cy="297.5" r="2.6"/>
+          <g id="micMouth">
+            <path d="M130 322 q20 20 40 0 q-20 8 -40 0 z" fill="#8d2a1c" stroke="#0f2e30" stroke-width="3" stroke-linejoin="round"/>
           </g>
-          <path d="M132 321 q19 15 37 0" stroke="#0f2e30" stroke-width="4" fill="none" stroke-linecap="round"/>
           <g fill="#ff9c85" opacity=".55">
-            <ellipse cx="115" cy="318" rx="8" ry="5"/><ellipse cx="186" cy="318" rx="8" ry="5"/>
+            <ellipse cx="113" cy="314" rx="9" ry="5.5"/><ellipse cx="187" cy="314" rx="9" ry="5.5"/>
           </g>
-          <path d="M102 348 q50 22 100 0 l-3 15 q-47 20 -94 0 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M202 354 q30 6 26 30 q-3 18 -16 24 q9 -18 0 -28 q-6 -11 -20 -13 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="202" cy="354" r="8" fill="#b9492f" stroke="#0f2e30" stroke-width="3"/>
-          <path d="M108 322 q-24 -6 -32 -26" stroke="#0f2e30" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <circle cx="74" cy="290" r="10" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
-          <path d="M196 332 q26 4 34 22" stroke="#0f2e30" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <circle cx="233" cy="358" r="10" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
+          <path d="M104 342 q46 20 92 0 l-3 14 q-43 18 -86 0 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M196 348 q30 6 26 30 q-3 18 -16 24 q9 -18 0 -28 q-6 -11 -20 -13 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="196" cy="348" r="8" fill="#b9492f" stroke="#0f2e30" stroke-width="3"/>
+          <g id="micArm">
+            <path d="M104 306 q-26 -4 -34 -26" stroke="#0f2e30" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <circle cx="66" cy="274" r="11" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
+            <path d="M60 268 l-4 -6 M66 266 l0 -7 M72 268 l4 -6" stroke="#0f2e30" stroke-width="1.8" opacity=".55"/>
+          </g>
+          <path d="M196 316 q26 6 34 24" stroke="#0f2e30" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="233" cy="344" r="11" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
         </g>
-        <!-- phone character -->
-        <g>
-          <ellipse cx="432" cy="466" rx="62" ry="9" fill="#0f2e30" opacity=".10"/>
-          <path d="M412 420 L408 448 M454 420 L458 448" stroke="#0f2e30" stroke-width="7" stroke-linecap="round"/>
+
+        <!-- الموبايل -->
+        <g id="phone">
+          <ellipse cx="470" cy="516" rx="64" ry="9" fill="#0f2e30" opacity=".13"/>
+          <path d="M450 424 L446 456 M494 424 L498 456" stroke="#0f2e30" stroke-width="7" stroke-linecap="round"/>
           <g fill="#fff" stroke="#0f2e30" stroke-width="3">
-            <rect x="390" y="442" width="38" height="18" rx="9"/>
-            <rect x="436" y="442" width="38" height="18" rx="9"/>
+            <rect x="426" y="452" width="44" height="21" rx="10"/>
+            <rect x="470" y="452" width="44" height="21" rx="10"/>
           </g>
-          <rect x="352" y="150" width="156" height="272" rx="32" fill="#fff" stroke="#0f2e30" stroke-width="4"/>
-          <rect x="366" y="168" width="128" height="196" rx="16" fill="#f7f6ef" stroke="#0f2e30" stroke-width="3"/>
+          <rect x="400" y="150" width="140" height="278" rx="34" fill="#fff" stroke="#0f2e30" stroke-width="4"/>
+          <rect x="416" y="168" width="108" height="182" rx="14" fill="#f7f6ef" stroke="#0f2e30" stroke-width="3"/>
           <g stroke="#0f2e30" stroke-width="3" stroke-linecap="round" fill="none">
-            <path d="M404 390 q8 -6 16 -1"/><path d="M444 389 q8 -5 16 1"/>
+            <path d="M438 388 q9 -7 18 -1"/><path d="M484 387 q9 -6 18 1"/>
           </g>
-          <g fill="#0f2e30">
-            <ellipse cx="412" cy="403" rx="6.5" ry="7.5"/><ellipse cx="452" cy="403" rx="6.5" ry="7.5"/>
+          <g id="phoneEyes">
+            <ellipse cx="447" cy="402" rx="7.5" ry="8.5" fill="#0f2e30"/><ellipse cx="493" cy="402" rx="7.5" ry="8.5" fill="#0f2e30"/>
+            <circle class="pupil" cx="444.5" cy="399" r="2.6" fill="#fff"/><circle class="pupil" cx="490.5" cy="399" r="2.6" fill="#fff"/>
           </g>
-          <g fill="#fff">
-            <circle cx="409.5" cy="400" r="2.3"/><circle cx="449.5" cy="400" r="2.3"/>
+          <g id="phoneMouth">
+            <path d="M456 416 q14 12 28 0" stroke="#0f2e30" stroke-width="3.5" fill="none" stroke-linecap="round"/>
           </g>
-          <path d="M418 416 q14 11 28 0" stroke="#0f2e30" stroke-width="3.5" fill="none" stroke-linecap="round"/>
           <g fill="#ff9c85" opacity=".5">
-            <ellipse cx="396" cy="412" rx="6.5" ry="4"/><ellipse cx="468" cy="412" rx="6.5" ry="4"/>
+            <ellipse cx="429" cy="412" rx="7" ry="4.5"/><ellipse cx="511" cy="412" rx="7" ry="4.5"/>
           </g>
-          <path d="M352 332 q-26 6 -34 24" stroke="#0f2e30" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <circle cx="311" cy="362" r="9.5" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
-          <path d="M508 332 q26 6 34 24" stroke="#0f2e30" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <circle cx="549" cy="362" r="9.5" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
+          <g id="phoneArmL">
+            <path d="M400 340 q-26 6 -34 24" stroke="#0f2e30" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <circle cx="359" cy="370" r="10.5" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
+          </g>
+          <path d="M540 340 q26 6 34 24" stroke="#0f2e30" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="581" cy="370" r="10.5" fill="#fff" stroke="#0f2e30" stroke-width="3"/>
+        </g>
+
+        <!-- الطالب بيكتب -->
+        <g id="student">
+          <ellipse cx="300" cy="512" rx="46" ry="8" fill="#0f2e30" opacity=".12"/>
+          <path d="M268 470 q32 -14 64 0 l6 34 h-76 z" fill="#b9492f" stroke="#0f2e30" stroke-width="3.4" stroke-linejoin="round"/>
+          <circle cx="300" cy="404" r="32" fill="#f3c9a2" stroke="#0f2e30" stroke-width="3.4"/>
+          <path d="M266 400 q-4 -34 34 -34 q38 0 34 34 q-6 -16 -34 -16 q-28 0 -34 16 z" fill="#0f2e30"/>
+          <g fill="none" stroke="#0f2e30" stroke-width="3">
+            <circle cx="288" cy="404" r="10"/><circle cx="312" cy="404" r="10"/><path d="M298 404 h4"/>
+          </g>
+          <circle cx="288" cy="404" r="2.6" fill="#0f2e30"/><circle cx="312" cy="404" r="2.6" fill="#0f2e30"/>
+          <path d="M292 422 q8 7 16 0" stroke="#0f2e30" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g fill="#ff9c85" opacity=".5"><ellipse cx="278" cy="416" rx="5.5" ry="3.5"/><ellipse cx="322" cy="416" rx="5.5" ry="3.5"/></g>
+          <path d="M262 456 q38 -18 76 0" stroke="#0f2e30" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          <rect x="252" y="470" width="96" height="34" rx="6" fill="#eef4e8" stroke="#0f2e30" stroke-width="3.2"/>
+          <path d="M262 478 h76 M262 486 h64 M262 494 h70" stroke="#0f2e30" stroke-width="1.8" opacity=".35"/>
+          <g fill="#fff" stroke="#0f2e30" stroke-width="2.8">
+            <circle cx="252" cy="490" r="9"/><circle cx="348" cy="490" r="9"/>
+          </g>
         </g>
       </svg>
 
       <div class="bub bub-ar" id="bub">
         <span class="lbl">بتتكلم</span>
-        هات اللينك بتاع السايد بار
+        <span id="bubTxt">ابعتلي لينك السايد بار</span>
       </div>
-      <div class="screen-txt" id="screenTxt" style="left:59.1%;top:33.6%;width:20.6%;height:33%"><span id="typed"></span><span class="cursor"></span></div>
-      <div class="sent" id="sent" style="left:50%;bottom:13%">
+      <div class="screen-txt" id="screenTxt" style="left:65%;top:30%;width:16.9%;height:32.5%"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="sent" id="sent" style="left:56%;bottom:12%">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
         اتبعت
       </div>
@@ -575,50 +634,89 @@ h1.hero-title{font-size:clamp(34px,9.2vw,46px)}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* hero: the Arabic message flies into the phone and comes out in English */
+  var scene = document.getElementById('scene');
   var bub = document.getElementById('bub');
+  var bubTxt = document.getElementById('bubTxt');
   var typed = document.getElementById('typed');
   var sent = document.getElementById('sent');
   var screenBox = document.querySelector('.screen-txt');
-  var EN = 'Send me the sidebar link.';
-  var heroTimers = [], typeTimer = null;
+  var hero = document.querySelector('.hero');
+  var examples = [
+    { ar: 'ابعتلي لينك السايد بار', en: 'Send me the sidebar link.' },
+    { ar: 'قولهم إن الديدلاين بقى الأحد', en: 'Tell them the deadline is Sunday.' },
+    { ar: 'افتح الـPR الجديد وراجع التغييرات', en: 'Open the new PR and review the changes.' },
+    { ar: 'محتاج أظبط الـ checkout قبل الديمو', en: 'I need to fix the checkout before the demo.' }
+  ];
+  var hi = 0, heroTimers = [], typeTimer = null, pupils = document.querySelectorAll('.pupil');
 
   function later(fn, ms){ heroTimers.push(setTimeout(fn, ms)); }
-  function typeInto(el, text, speed, done){
-    var i = 0; clearInterval(typeTimer);
+  function look(x, y){ pupils.forEach(function(p){ p.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }); }
+  function typeWords(el, text, speed, done){
+    var words = text.split(' '), k = 0;
+    el.textContent = '';
+    clearInterval(typeTimer);
     typeTimer = setInterval(function(){
-      i++; el.textContent = text.slice(0, i);
-      if(i >= text.length){ clearInterval(typeTimer); if(done) done(); }
+      k++; el.textContent = words.slice(0, k).join(' ');
+      if(k >= words.length){ clearInterval(typeTimer); if(done) done(); }
     }, speed);
   }
-  function heroReset(){
+  function heroCycle(){
     heroTimers.forEach(clearTimeout); heroTimers = []; clearInterval(typeTimer);
+    var ex = examples[hi % examples.length];
+    bubTxt.textContent = ex.ar;
     typed.textContent = '';
     sent.classList.remove('on');
+    scene.classList.remove('pop');
     bub.style.transition = 'none';
     bub.style.transform = 'none';
     bub.style.opacity = '1';
-    return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); });
-  }
-  function heroLoop(){
-    heroReset().then(function(){
-      if(reduce){ typed.textContent = EN; sent.classList.add('on'); return; }
-      var b = bub.getBoundingClientRect(), t = screenBox.getBoundingClientRect();
-      var dx = (t.left + t.width / 2) - (b.left + b.width / 2);
-      var dy = (t.top + t.height / 2) - (b.top + b.height / 2);
-      later(function(){
-        bub.style.transition = 'transform .95s cubic-bezier(.45,.05,.2,1), opacity .45s';
-        bub.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.5)';
-        bub.style.opacity = '.2';
-      }, 1150);
-      later(function(){ bub.style.opacity = '0'; }, 1900);
-      later(function(){
-        typeInto(typed, EN, 34, function(){ sent.classList.add('on'); });
-      }, 2020);
-      later(heroLoop, 7800);
+    look(-3, -2);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        if(reduce){ typed.textContent = ex.en; sent.classList.add('on'); return; }
+        scene.classList.add('talk');
+        var b = bub.getBoundingClientRect(), t = screenBox.getBoundingClientRect();
+        var dx = (t.left + t.width / 2) - (b.left + b.width / 2);
+        var dy = (t.top + t.height / 2) - (b.top + b.height / 2);
+        later(function(){
+          scene.classList.remove('talk');
+          look(3, 1);
+          bub.style.transition = 'transform 1s cubic-bezier(.45,.05,.2,1), opacity .4s';
+          bub.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.42)';
+          bub.style.opacity = '.15';
+        }, 1500);
+        later(function(){ bub.style.opacity = '0'; }, 2400);
+        later(function(){
+          look(0, 2);
+          typeWords(typed, ex.en, 105, function(){
+            sent.classList.add('on');
+            scene.classList.add('pop');
+            look(-2, -1);
+          });
+        }, 2520);
+        later(function(){ scene.classList.remove('pop'); }, 5200);
+        later(function(){ hi++; heroCycle(); }, 6800);
+      });
     });
   }
-  window.addEventListener('load', heroLoop);
-  window.addEventListener('resize', function(){ heroTimers.forEach(clearTimeout); heroTimers = []; });
+  window.addEventListener('load', heroCycle);
+
+  /* pointer parallax */
+  if(!reduce && hero){
+    hero.addEventListener('mousemove', function(e){
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      var mic = document.getElementById('mic'), ph = document.getElementById('phone');
+      if(mic) mic.style.transform = 'translate(' + (x * 14).toFixed(1) + 'px,' + (y * 10).toFixed(1) + 'px)';
+      if(ph) ph.style.transform = 'translate(' + (x * -10).toFixed(1) + 'px,' + (y * -7).toFixed(1) + 'px)';
+    });
+    hero.addEventListener('mouseleave', function(){
+      var mic = document.getElementById('mic'), ph = document.getElementById('phone');
+      if(mic) mic.style.transform = '';
+      if(ph) ph.style.transform = '';
+    });
+  }
 
   /* demo phone */
   var pairs = [
